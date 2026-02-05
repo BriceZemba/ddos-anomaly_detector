@@ -1,0 +1,59 @@
+# Configuration du projet DDoS Anomaly Detection
+
+dataset:
+  name: "CIC-IDS-2017"
+  path: "data/cicids2017/"
+  files:
+    - "Monday-WorkingHours.pcap_ISCX.csv"
+    - "Tuesday-WorkingHours.pcap_ISCX.csv"
+    - "Wednesday-workingHours.pcap_ISCX.csv"
+    - "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv"
+    - "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv"
+    - "Friday-WorkingHours-Morning.pcap_ISCX.csv"
+    - "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv"
+    - "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv"
+
+preprocessing:
+  drop_columns:
+    - "Flow ID"
+    - "Source IP"
+    - "Source Port"
+    - "Destination IP"
+    - "Destination Port"
+    - "Timestamp"
+    - "SimillarHTTP"  # Note: typo dans le dataset original
+  missing_strategy: "drop"
+  infinite_strategy: "replace_nan"
+  scaler: "StandardScaler"
+
+modeling:
+  isolation_forest:
+    n_estimators: 100
+    contamination: "auto"
+    random_state: 42
+    n_jobs: -1
+  
+  lstm:
+    sequence_length: 10
+    hidden_size: 128
+    num_layers: 2
+    dropout: 0.2
+    learning_rate: 0.001
+    batch_size: 256
+    epochs: 50
+    patience: 10
+    threshold_percentile: 95  # Seuil basé sur l'erreur de reconstruction
+
+training:
+  test_size: 0.3
+  random_state: 42
+  benign_only_train: true
+
+evaluation:
+  metrics:
+    - "roc_auc"
+    - "f1_score"
+    - "precision"
+    - "recall"
+    - "fpr"
+  threshold_method: "youden"  # ou "percentile"
