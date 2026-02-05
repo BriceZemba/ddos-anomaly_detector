@@ -5,7 +5,7 @@
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-red.svg)](https://pytorch.org/)
 
 
-## 🎯 Objectifs
+## Objectifs
 
 Ce projet implémente une **comparaison rigoureuse** de deux paradigmes de détection d'intrusion non-supervisée :
 
