@@ -32,10 +32,10 @@ Ce projet implémente une **comparaison rigoureuse** de deux paradigmes de déte
 | **Normalisation** | `StandardScaler` fit sur train | Éviter data leakage |
 | **Métriques** | ROC-AUC, F1, FPR | Priorité à la détection avec faible taux de faux positifs |
 
-## 🏗️ Architecture du Projet
+## Architecture du Projet
 ![alt text](image/architecture.png)
 
-## 🚀 Installation & Exécution
+## Installation & Exécution
 
 ### Prérequis
 ```bash
